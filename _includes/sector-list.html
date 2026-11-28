@@ -19,7 +19,7 @@
       {%- if post.image -%}
         {%- assign src = post.image.path | default: post.image -%}
         <div class="col-md-5">
-          <img src="{{ src | relative_url }}" alt="{{ post.image.alt | xml_escape | default: 'Preview Image' }}">
+          <img src="{{ src }}" alt="{{ post.image.alt | xml_escape | default: 'Preview Image' }}">
         </div>
         {%- assign card_body_col = '7' -%}
       {%- endif -%}
