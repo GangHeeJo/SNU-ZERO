@@ -19,7 +19,7 @@
       {%- if post.image -%}
         {%- assign src = post.image.path | default: post.image -%}
         {%- comment -%} <img>를 쓰면 탭 본문 처리(refactor-content)가 확대 링크 <a>를 씌워 카드 링크가 깨짐 → 배경 그림으로 {%- endcomment -%}
-        <div class="col-md-5">
+        <div class="col-md-5 d-flex align-items-center">
           <div class="sector-thumb" role="img" aria-label="{{ post.image.alt | xml_escape }}" style="background-image: url('{{ src | relative_url }}')"></div>
         </div>
         {%- assign card_body_col = '7' -%}
