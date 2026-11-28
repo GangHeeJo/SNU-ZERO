@@ -1,0 +1,29 @@
+{%- comment -%}
+  섹터(첫 번째 카테고리)별 글 목록.
+  사용: {% include sector-list.html category="Racing Stack" %}
+        {% include sector-list.html category="Docs" sort="order" %}  ← 번호 순 정렬
+{%- endcomment -%}
+{%- assign sector_posts = site.posts | where_exp: "p", "p.categories[0] == include.category" -%}
+{%- if include.sort == "order" -%}
+  {%- assign sector_posts = sector_posts | sort: "order", "last" -%}
+{%- endif -%}
+
+{%- if sector_posts.size == 0 -%}
+<p class="text-muted">아직 글이 없습니다.</p>
+{%- else -%}
+<ul class="list-unstyled">
+  {%- for p in sector_posts -%}
+  <li class="mb-4">
+    <a class="fw-bold" href="{{ p.url | relative_url }}">
+      {%- if include.sort == "order" and p.order -%}{{ p.order }}. {% endif -%}{{ p.title }}
+    </a>
+    <div class="small text-muted">
+      {{ p.date | date: "%Y-%m-%d" }}
+      {%- if p.categories[1] %} · {{ p.categories[1] }}{% endif -%}
+      {%- if p.author and site.data.authors[p.author] %} · {{ site.data.authors[p.author].name }}{% endif -%}
+    </div>
+    {%- if p.description %}<div class="small">{{ p.description }}</div>{% endif -%}
+  </li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}
